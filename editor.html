@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公式在线免费使用 · LaTeX 在线编辑器（免登录）</title>
+<meta name="description" content="免费在线 LaTeX 公式编辑器：粘贴或输入 LaTeX，即时看到排版效果，支持复制源码、复制 MathML 与导出 SVG。免登录，打开即用。">
+<meta name="keywords" content="公式在线免费使用,在线公式编辑器,LaTeX 在线编辑器,公式预览,MathML">
+<link rel="canonical" href="https://zhangyuanjie-sjtu.github.io/latex-tool/editor.html">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']]},
+  svg: {fontCache: 'global'}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<header class="nav wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#151D2B"/><path d="M32 20 24.5 32.5h-9L8 20l7.5-12.5h9Z" fill="none" stroke="#fff" stroke-width="1.8" opacity=".9"/><path d="M23 12.5c0-2-3.2-2.4-3.8-.4l-3 15.8c-.6 2.2-3.4 1.8-3.4-.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="29" cy="10.5" r="2.3" fill="#6F9EFF"/></svg><span>LaTeXtool</span></a>
+  <nav><a href="./#features">功能</a><a href="./#pricing">定价</a><a href="./download.html">下载</a><a href="./guide.html">使用指南</a><a class="nav-cta" href="./">在线编辑</a></nav>
+</header>
+<main class="wrap section">
+  <div class="eyebrow">免费 · 免登录 · 打开即用</div>
+  <h1 style="font-size:40px;margin:10px 0 12px">在线 LaTeX 公式编辑器</h1>
+  <p style="color:#78849A;max-width:620px">左侧输入 LaTeX，右侧即时预览。适合临时改一个公式、检查排版，或把公式复制到网页与文档里。</p>
+
+  <div class="editor">
+    <div class="ed-pane">
+      <div class="ed-head"><b>LaTeX 源码</b><span id="status">就绪</span></div>
+      <textarea id="src" spellcheck="false">\frac{\partial C_I}{\partial t}=-\frac{C_I}{T}+\frac{\alpha C_B}{T}</textarea>
+      <div class="ed-actions"><button class="btn primary sm" id="copyTex">复制 LaTeX</button><button class="btn ghost sm" id="copyInline">复制 $…$</button><button class="btn ghost sm" id="sample">载入示例</button></div>
+    </div>
+    <div class="ed-pane">
+      <div class="ed-head"><b>排版预览</b><span>MathJax</span></div>
+      <div class="ed-preview" id="preview"></div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:36px">
+    <h2 class="h2">这个页面适合做什么</h2>
+    <div class="grid">
+      <article class="feature"><h3>快速检查公式</h3><p>改完 LaTeX 立刻看结果，避免插进论文才发现括号或上下标不匹配。</p></article>
+      <article class="feature"><h3>复制到网页</h3><p>复制 MathML，粘进支持公式的网页、笔记或文档系统。</p></article>
+      <article class="feature"><h3>配合桌面版</h3><p>桌面版负责截图与手写识别；这里负责最后的手动微调和预览。</p></article>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="download"><div><h2 class="h2" style="margin:0">需要识别图片里的公式？</h2><p>下载桌面版，截图 / 手写 / 图片一键转 LaTeX，还能直接插入 WPS / Word。</p></div><div class="download-actions"><a class="btn primary big" href="./download.html">免费下载</a><a class="btn ghost" href="./#pricing">看 Pro</a></div></div>
+  </section>
+</main>
+<footer class="wrap foot"><div><b>LaTeXtool</b><span>本地优先 · 不上传论文</span></div><div class="foot-links"><a href="./">首页</a><a href="./download.html">下载</a><a href="https://afdian.com/a/zhang54zyj" target="_blank" rel="noopener">爱发电</a></div></footer>
+<script>
+const src = document.getElementById('src');
+const preview = document.getElementById('preview');
+const status = document.getElementById('status');
+function render(){
+  const tex = src.value.trim();
+  preview.innerHTML = '$$' + tex.replace(/\$/g,'') + '$$';
+  status.textContent = '渲染中…';
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise([preview]).then(()=>{status.textContent='已更新';}).catch(()=>{status.textContent='语法有误';});
+  } else {
+    status.textContent = '预览加载中';
+  }
+}
+let timer;
+src.addEventListener('input', ()=>{clearTimeout(timer);timer=setTimeout(render,220);});
+document.getElementById('sample').onclick = ()=>{src.value='\\int_{0}^{\\infty} e^{-x^2}\\,dx=\\frac{\\sqrt{\\pi}}{2}';render();};
+document.getElementById('copyTex').onclick = async ()=>{await navigator.clipboard.writeText(src.value);status.textContent='LaTeX 已复制';};
+document.getElementById('copyInline').onclick = async ()=>{await navigator.clipboard.writeText('$'+src.value.trim()+'$');status.textContent='行内公式已复制';};
+window.addEventListener('load', render);
+</script>
+</body>
+</html>

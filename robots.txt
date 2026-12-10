@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zhangyuanjie-sjtu.github.io/latex-tool/sitemap.xml

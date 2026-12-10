@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaTeXtool 使用指南 · 截图公式识别与插入 WPS/Word</title>
+<meta name="description" content="LaTeXtool 完整使用指南：热键截图识别公式、手写板识别、批量识别文件夹、导出 LaTeX/MathML/SVG/PNG、插入 WPS/Word 原生公式，以及常见问题排查。">
+<link rel="canonical" href="https://zhangyuanjie-sjtu.github.io/latex-tool/guide.html">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="nav wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#151D2B"/><path d="M32 20 24.5 32.5h-9L8 20l7.5-12.5h9Z" fill="none" stroke="#fff" stroke-width="1.8" opacity=".9"/><path d="M23 12.5c0-2-3.2-2.4-3.8-.4l-3 15.8c-.6 2.2-3.4 1.8-3.4-.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="29" cy="10.5" r="2.3" fill="#6F9EFF"/></svg><span>LaTeXtool</span></a>
+  <nav><a href="./#features">功能</a><a href="./#pricing">定价</a><a href="./download.html">下载</a><a href="./editor.html">在线编辑器</a><a class="nav-cta" href="./">使用指南</a></nav>
+</header>
+<main class="wrap section">
+  <div class="eyebrow">从安装到插入</div>
+  <h1 style="font-size:40px;margin:10px 0 12px">LaTeXtool 使用指南</h1>
+  <p style="color:#78849A;max-width:640px">这篇指南覆盖最常见的四条路径：截图识别、手写识别、批量识别、插入 WPS / Word。照着做一遍，基本就会了。</p>
+
+  <h2 class="h2">一、截图识别（最快）</h2>
+  <ol class="guide-steps">
+    <li><b>启动</b><span>双击桌面 LaTeXtool，首次启动等 8 秒左右预热模型。</span></li>
+    <li><b>框选</b><span>按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd>，屏幕变暗后框住公式，松开鼠标。</span></li>
+    <li><b>校对</b><span>右侧看预览；源码可直接编辑，改完预览会自动刷新。</span></li>
+    <li><b>使用</b><span>点「插入 WPS / Word」写进文档，或点「复制」拿源码。</span></li>
+  </ol>
+  <p class="tip">框选时把公式四周留一点空白，识别更稳；尽量避开中文说明文字与页眉页脚。</p>
+
+  <h2 class="h2">二、手写识别</h2>
+  <p>切到「手写板」，用鼠标或数位笔写公式。写完点「识别手写」，识别前会自动放大墨迹。手写适合推导草稿、会议白板与课堂笔记。</p>
+
+  <h2 class="h2">三、批量识别文件夹</h2>
+  <p>适合把一整套课件截图或论文公式图转成表格。打开命令行，在程序目录执行：</p>
+  <pre class="codeblock">runtime\venv\Scripts\python.exe src\tools\batch_ocr.py D:\论文截图 -o result.csv</pre>
+  <p>输出 CSV 或 JSONL，每行包含文件名、LaTeX、置信度与耗时。批量识别消耗免费额度，Pro 不限次数。</p>
+
+  <h2 class="h2">四、插入 WPS / Word</h2>
+  <ol class="guide-steps">
+    <li><b>先点光标</b><span>在文档里点一下要插入的位置，让文档处于编辑状态。</span></li>
+    <li><b>再点插入</b><span>回到 LaTeXtool，点「插入 WPS / Word」。工具会优先找 WPS，找不到再用 Word。</span></li>
+    <li><b>双击编辑</b><span>插入的是 OMML 原生公式对象，可以直接双击修改，不是图片。</span></li>
+  </ol>
+
+  <h2 class="h2">五、导出格式怎么选</h2>
+  <table class="table">
+    <thead><tr><th>格式</th><th>适合</th></tr></thead>
+    <tbody>
+      <tr><td>LaTeX</td><td>论文源文件、Overleaf、Markdown 公式</td></tr>
+      <tr><td>MathML</td><td>网页、笔记系统、支持 MathML 的编辑器</td></tr>
+      <tr><td>SVG</td><td>PPT、海报、矢量排版，缩放不糊</td></tr>
+      <tr><td>PNG</td><td>直接贴进聊天、文档或幻灯片</td></tr>
+      <tr><td>TXT</td><td>纯文本存档与批量处理</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="h2">六、常见问题</h2>
+  <div class="faq">
+    <details><summary>预览是空白或报错？</summary><p>个别冷门 LaTeX 命令 MathJax 不支持，但插入 WPS 仍可能正常。可以先简化命令，或直接在源码里改。</p></details>
+    <details><summary>插入没反应？</summary><p>先在文档里点一下光标位置；确认 WPS / Word 已打开文档。若仍失败，工具会把 LaTeX 复制到剪贴板作为兜底。</p></details>
+    <details><summary>热键冲突？</summary><p>应用会自动尝试备用热键，并在界面提示实际生效的组合；也可以在设置里查看当前热键。</p></details>
+    <details><summary>免费额度用完了？</summary><p>次日自动恢复。需要当天继续用，可在爱发电支持 Pro，拿到授权码后在设置里激活。</p></details>
+  </div>
+
+  <div class="download" style="margin-top:36px"><div><h2 class="h2" style="margin:0">准备好开始了吗？</h2><p>下载 Windows 便携版，解压即用。</p></div><div class="download-actions"><a class="btn primary big" href="./download.html">免费下载</a><a class="btn ghost" href="./editor.html">在线试试</a></div></div>
+</main>
+<footer class="wrap foot"><div><b>LaTeXtool</b><span>本地优先 · 不上传论文</span></div><div class="foot-links"><a href="./">首页</a><a href="./download.html">下载</a><a href="https://afdian.com/a/zhang54zyj" target="_blank" rel="noopener">爱发电</a></div></footer>
+</body>
+</html>
